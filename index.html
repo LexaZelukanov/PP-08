@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gucci Gang - Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #0f0f1a;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #ffd700;
+            opacity: 0.8;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+        }
+
+        nav a.active {
+            background: #ffd700;
+            color: #1a1a2e;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 20px;
+            margin: 30px 0;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '2026';
+            position: absolute;
+            font-size: 120px;
+            font-weight: bold;
+            opacity: 0.15;
+            bottom: -20px;
+            right: -20px;
+            color: #1a1a2e;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #1a1a2e;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            background: #1a1a2e;
+            color: #ffd700;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin: 30px 0 20px;
+            color: #ffd700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 1px solid #ffd70020;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+            border-color: #ffd700;
+        }
+
+        .product-image {
+            height: 280px;
+            background: #0f0f1a;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cart {
+            flex: 1;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1a1a2e;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-fav {
+            background: #2a2a3e;
+            border: none;
+            width: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+        }
+
+        footer {
+            background: #0f0f1a;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-top: 1px solid #ffd70030;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffd700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ffd70020;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero {
+                padding: 30px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 15px;
+            }
+            
+            .product-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GUCCI GANG</h1>
+                </div>
+                <nav>
+                    <a href="index.html" class="active">Главная</a>
+                    <a href="catalog.html">Каталог</a>
+                    <a href="favorites.html">Избранное</a>
+                    <a href="profile.html">Профиль</a>
+                    <a href="cart.html">Корзина</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero">
+                <h1>COLLECTION 2026</h1>
+                <p>Эксклюзивные кроссовки нового сезона</p>
+                <a href="catalog.html" class="hero-btn">За покупками →</a>
+            </div>
+
+            <h2 class="section-title">🔥 Популярные товары</h2>
+            <div class="products-grid" id="featuredProducts">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GUCCI GANG</h3>
+                    <p>Премиальный магазин кроссовок. Только оригинальная продукция от лучших брендов мира.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат товара</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Публичная оферта</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>📞 +7 (999) 123-45-67</li>
+                        <li>✉️ info@guccigang.ru</li>
+                        <li>📍 г. Москва, ул. Тверская, 15</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <ul>
+                        <li>Пн-Пт: 10:00 - 20:00</li>
+                        <li>Сб-Вс: 11:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GUCCI GANG. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const sneakers = [
+            { id: 1, title: "Nike Air Max 90 Premium", price: 14999, image: "images/sneaker-1.jpg" },
+            { id: 2, title: "Adidas Yeezy Boost 350", price: 24999, image: "images/sneaker-2.jpg" },
+            { id: 3, title: "Jordan 1 Retro High OG", price: 18999, image: "images/sneaker-3.jpg" },
+            { id: 4, title: "New Balance 990v5", price: 16999, image: "images/sneaker-4.jpg" },
+            { id: 5, title: "Puma RS-X Reinvention", price: 8999, image: "images/sneaker-5.jpg" },
+            { id: 6, title: "Asics Gel-Kayano 14", price: 12999, image: "images/sneaker-6.jpg" },
+            { id: 7, title: "Nike Dunk Low Panda", price: 10999, image: "images/sneaker-7.jpg" },
+            { id: 8, title: "Adidas Ultraboost 22", price: 15999, image: "images/sneaker-8.jpg" },
+            { id: 9, title: "Balenciaga Triple S", price: 45999, image: "images/sneaker-9.jpg" },
+            { id: 10, title: "Louis Vuitton Trainer", price: 89999, image: "images/sneaker-10.jpg" },
+            { id: 11, title: "Gucci Ace Sneaker", price: 69999, image: "images/sneaker-11.jpg" },
+            { id: 12, title: "Off-White Air Jordan 4", price: 129999, image: "images/sneaker-12.jpg" }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+        function addToCart(id) {
+            const item = sneakers.find(s => s.id === id);
+            if (item && !cart.find(c => c.id === id)) {
+                cart.push({ ...item, quantity: 1 });
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert('Товар добавлен в корзину!');
+            } else if (cart.find(c => c.id === id)) {
+                alert('Товар уже в корзине!');
+            }
+        }
+
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index === -1) {
+                favorites.push(id);
+                alert('Добавлено в избранное!');
+            } else {
+                favorites.splice(index, 1);
+                alert('Удалено из избранного');
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            renderFeaturedProducts();
+        }
+
+        function renderFeaturedProducts() {
+            const featured = sneakers.slice(0, 8);
+            const container = document.getElementById('featuredProducts');
+            
+            container.innerHTML = featured.map(item => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${item.title}</h3>
+                        <div class="product-price">${item.price.toLocaleString()} ₽</div>
+                        <div class="product-actions">
+                            <button class="btn-cart" data-id="${item.id}">В корзину</button>
+                            <button class="btn-fav" data-id="${item.id}">${favorites.includes(item.id) ? '❤️' : '🤍'}</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.btn-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    addToCart(parseInt(btn.dataset.id));
+                });
+            });
+
+            document.querySelectorAll('.btn-fav').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    toggleFavorite(parseInt(btn.dataset.id));
+                    renderFeaturedProducts();
+                });
+            });
+        }
+
+        renderFeaturedProducts();
+    </script>
+</body>
+</html>
